@@ -4,7 +4,7 @@ Leidweight is a workout logger for iPhone built around a click wheel: spin to se
 
 ## Contact
 
-Email pkreiter@rocketmail.com. Include your iPhone model, iOS version and the Leidweight version (Profile, at the bottom).
+Email [pkreiter@rocketmail.com](mailto:pkreiter@rocketmail.com). Include your iPhone model, iOS version and the Leidweight version (Profile, at the bottom).
 
 ## Common questions
 

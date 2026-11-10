@@ -44,4 +44,4 @@ If a future version collects any data, this policy will be updated before that v
 
 ## Contact
 
-Questions about this policy: pkreiter@rocketmail.com
+Questions about this policy: [pkreiter@rocketmail.com](mailto:pkreiter@rocketmail.com)

@@ -1,3 +1,5 @@
 title: Leidweight
-description: Workout logger for iPhone
-theme: jekyll-theme-minimal
+description: Workout logger for iPhone built around a click wheel.
+defaults:
+  - scope: { path: "" }
+    values: { layout: default }

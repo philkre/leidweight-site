@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.title and page.title != site.title %}{{ page.title }} · {% endif %}{{ site.title }}</title>
+  <meta name="description" content="{{ site.description }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" type="image/png" href="{{ '/assets/favicon.png' | relative_url }}">
+  <link rel="apple-touch-icon" href="{{ '/assets/apple-touch-icon.png' | relative_url }}">
+  <style>
+    :root {
+      --bg: #F7F6F2; --surface: #FBFAF7; --line: #E4E2DC;
+      --text: #3A3B3F; --muted: #9C9A94; --accent: #1E8E4E;
+      --red: #A8302C; --blue: #2D55A0; --yellow: #C9A227; --green: #2E7445;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #101113; --surface: #17181B; --line: #2C2F34;
+        --text: #F2F2F0; --muted: #9A9EA6; --accent: #3DDC84;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      font: 17px/1.6 ui-rounded, "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    }
+    .plates { display: flex; height: 6px; }
+    .plates span { flex: 1; }
+    .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
+    header { padding: 28px 0 8px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; }
+    .brand img { width: 44px; height: 44px; border-radius: 10px; }
+    .brand b { font-size: 20px; letter-spacing: -0.01em; }
+    nav { display: flex; gap: 18px; margin-top: 14px; font-size: 15px; font-weight: 600; }
+    nav a { color: var(--muted); text-decoration: none; }
+    nav a[aria-current] { color: var(--text); }
+    main { padding: 8px 0 48px; }
+    h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 24px 0 12px; }
+    h2 { font-size: 21px; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
+    p, li { overflow-wrap: anywhere; }
+    a { color: var(--accent); }
+    strong { font-weight: 700; }
+    ul { padding-left: 1.2em; }
+    footer { border-top: 1px solid var(--line); padding: 20px 0 40px; color: var(--muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="plates" aria-hidden="true"><span style="background:var(--red)"></span><span style="background:var(--blue)"></span><span style="background:var(--yellow)"></span><span style="background:var(--green)"></span></div>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/icon-192.png' | relative_url }}" alt=""><b>Leidweight</b></a>
+      <nav>
+        <a href="{{ '/support.html' | relative_url }}"{% if page.url == '/support.html' %} aria-current="page"{% endif %}>Support</a>
+        <a href="{{ '/privacy-policy.html' | relative_url }}"{% if page.url == '/privacy-policy.html' %} aria-current="page"{% endif %}>Privacy</a>
+      </nav>
+    </header>
+    <main>
+{{ content }}
+    </main>
+    <footer>© {{ site.time | date: '%Y' }} Leidweight · <a href="mailto:pkreiter@rocketmail.com">pkreiter@rocketmail.com</a></footer>
+  </div>
+</body>
+</html>
