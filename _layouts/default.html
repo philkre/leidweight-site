@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="{{ page.lang | default: 'en' }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,6 +36,7 @@
     nav { display: flex; gap: 18px; margin-top: 14px; font-size: 15px; font-weight: 600; }
     nav a { color: var(--muted); text-decoration: none; }
     nav a[aria-current] { color: var(--text); }
+    nav .lang { margin-left: auto; font-weight: 500; }
     main { padding: 8px 0 48px; }
     h1 { font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; margin: 24px 0 12px; }
     h2 { font-size: 21px; margin: 36px 0 8px; padding-top: 20px; border-top: 1px solid var(--line); }
@@ -52,8 +53,16 @@
     <header>
       <a class="brand" href="{{ '/' | relative_url }}"><img src="{{ '/assets/icon-192.png' | relative_url }}" alt=""><b>Leidweight</b></a>
       <nav>
+        {%- if page.lang == 'de' %}
+        <a href="{{ '/support-de.html' | relative_url }}"{% if page.url == '/support-de.html' %} aria-current="page"{% endif %}>Support</a>
+        <a href="{{ '/privacy-policy-de.html' | relative_url }}"{% if page.url == '/privacy-policy-de.html' %} aria-current="page"{% endif %}>Datenschutz</a>
+        {%- else %}
         <a href="{{ '/support.html' | relative_url }}"{% if page.url == '/support.html' %} aria-current="page"{% endif %}>Support</a>
         <a href="{{ '/privacy-policy.html' | relative_url }}"{% if page.url == '/privacy-policy.html' %} aria-current="page"{% endif %}>Privacy</a>
+        {%- endif %}
+        {%- if page.alt %}
+        <a class="lang" href="{{ page.alt | relative_url }}" hreflang="{% if page.lang == 'de' %}en{% else %}de{% endif %}">{% if page.lang == 'de' %}English{% else %}Deutsch{% endif %}</a>
+        {%- endif %}
       </nav>
     </header>
     <main>

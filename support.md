@@ -1,3 +1,6 @@
+---
+alt: /support-de.html
+---
 # Leidweight support
 
 Leidweight is a workout logger for iPhone built around a click wheel: spin to set the weight, tap to log the set.

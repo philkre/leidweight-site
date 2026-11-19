@@ -1,3 +1,6 @@
+---
+alt: /privacy-policy-de.html
+---
 # Leidweight privacy policy
 
 Last updated: 10 November 2026
